@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Horizon 英語学習 | 1年Unit11〜2年Unit1</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f1;
+    --surface: #ffffff;
+    --surface2: #f0ede6;
+    --text: #1a1a18;
+    --text2: #6b6860;
+    --text3: #9e9b94;
+    --green: #1a7a52;
+    --green-light: #d4ede1;
+    --green-mid: #5cba8a;
+    --blue: #1a4f7a;
+    --blue-light: #d4e5f0;
+    --amber: #9a5c0a;
+    --amber-light: #fdefd4;
+    --red: #8a2020;
+    --red-light: #fde4e4;
+    --pink: #8a205a;
+    --pink-light: #fde4f0;
+    --border: #e2dfd6;
+    --radius: 10px;
+    --radius-lg: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+  header {
+    background: var(--text);
+    color: #fff;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 { font-size: 15px; font-weight: 700; letter-spacing: .02em; font-family: 'Space Mono', monospace; }
+  header span { font-size: 12px; color: #aaa; font-family: 'Space Mono', monospace; }
+
+  .tab-nav {
+    display: flex;
+    gap: 4px;
+    padding: 1rem 1.5rem 0;
+    flex-wrap: wrap;
+    background: var(--bg);
+    position: sticky;
+    top: 53px;
+    z-index: 90;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+  .tab-btn {
+    padding: 8px 16px;
+    border: none;
+    background: none;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    color: var(--text2);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all .15s;
+    font-weight: 500;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--green); border-bottom-color: var(--green); }
+
+  .pane { display: none; padding: 1.5rem; max-width: 800px; margin: 0 auto; }
+  .pane.active { display: block; }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    letter-spacing: -.02em;
+  }
+  .sub-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin: 1.25rem 0 0.5rem;
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* 単語カード */
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+    gap: 8px;
+    margin-bottom: 1rem;
+  }
+  .word-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    cursor: default;
+    transition: border-color .15s;
+  }
+  .word-card:hover { border-color: var(--green-mid); }
+  .word-en { font-family: 'Space Mono', monospace; font-size: 15px; font-weight: 700; color: var(--text); }
+  .word-kana { font-size: 11px; color: var(--green); margin: 2px 0; font-weight: 700; }
+  .word-type { font-size: 10px; color: var(--text3); background: var(--surface2); display: inline-block; padding: 1px 6px; border-radius: 4px; margin: 2px 0; }
+  .word-jp { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+  /* 文法ボックス */
+  .grammar-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 12px;
+  }
+  .grammar-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 10px;
+    font-family: 'Space Mono', monospace;
+  }
+  .formula {
+    background: var(--green-light);
+    border-left: 3px solid var(--green-mid);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 8px 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    color: var(--green);
+    margin: 8px 0;
+    font-weight: 700;
+  }
+  .ex { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .ex:last-child { border-bottom: none; padding-bottom: 0; }
+  .ex-en { font-size: 14px; color: var(--text); }
+  .ex-jp { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .tip {
+    background: var(--amber-light);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    font-size: 13px;
+    color: var(--amber);
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+
+  /* 文型 */
+  .s { background: var(--blue-light); color: var(--blue); border-radius: 4px; padding: 1px 5px; font-weight: 700; font-size: 14px; }
+  .v { background: var(--green-light); color: var(--green); border-radius: 4px; padding: 1px 5px; font-weight: 700; font-size: 14px; }
+  .o { background: var(--amber-light); color: var(--amber); border-radius: 4px; padding: 1px 5px; font-weight: 700; font-size: 14px; }
+  .c2 { background: var(--red-light); color: var(--red); border-radius: 4px; padding: 1px 5px; font-weight: 700; font-size: 14px; }
+  .oi { background: var(--pink-light); color: var(--pink); border-radius: 4px; padding: 1px 5px; font-weight: 700; font-size: 14px; }
+  .sent-box { font-size: 16px; margin: 10px 0; line-height: 2.2; }
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1rem; }
+  .leg { font-size: 12px; padding: 3px 10px; border-radius: 5px; font-weight: 700; }
+
+  /* 疑問詞 */
+  .wh-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 10px;
+  }
+  .wh-word { font-family: 'Space Mono', monospace; font-size: 22px; font-weight: 700; color: var(--text); }
+  .wh-kana { font-size: 12px; color: var(--green); font-weight: 700; margin: 2px 0; }
+  .wh-meaning { font-size: 13px; color: var(--text2); margin-bottom: 10px; }
+
+  /* 書くルール */
+  .rule-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .rule-num {
+    background: var(--text);
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .rule-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .rule-desc { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .code-ex { margin-top: 8px; font-family: 'Space Mono', monospace; font-size: 13px; line-height: 2; }
+  .wrong { color: var(--red); text-decoration: line-through; }
+  .right { color: var(--green); font-weight: 700; }
+
+  /* クイズ */
+  .quiz-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.5rem; }
+  .progress-bar { height: 4px; background: var(--surface2); border-radius: 2px; margin-bottom: 1.25rem; }
+  .progress-fill { height: 4px; background: var(--green-mid); border-radius: 2px; transition: width .35s; }
+  .q-meta { font-size: 12px; color: var(--text3); font-family: 'Space Mono', monospace; margin-bottom: 1rem; }
+  .q-text { font-size: 16px; font-weight: 700; margin-bottom: 1.25rem; line-height: 1.6; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opt {
+    padding: 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 13px;
+    background: var(--surface);
+    text-align: center;
+    line-height: 1.5;
+    transition: all .15s;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--green-mid); background: var(--green-light); }
+  .opt.correct { background: var(--green-light); border-color: var(--green); color: var(--green); font-weight: 700; }
+  .opt.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+  .result-msg { margin-top: 12px; font-size: 13px; padding: 10px 14px; border-radius: var(--radius); display: none; line-height: 1.6; }
+  .result-msg.ok { display: block; background: var(--green-light); color: var(--green); }
+  .result-msg.ng { display: block; background: var(--red-light); color: var(--red); }
+  .next-btn {
+    margin-top: 14px;
+    padding: 10px 24px;
+    background: var(--text);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+    display: none;
+    transition: opacity .15s;
+  }
+  .next-btn:hover { opacity: .8; }
+  .next-btn.show { display: inline-block; }
+  .quiz-done { text-align: center; padding: 2rem 0; }
+  .score-big { font-family: 'Space Mono', monospace; font-size: 48px; font-weight: 700; color: var(--green); }
+  .score-denom { font-size: 20px; color: var(--text2); }
+  .retry-btn {
+    margin-top: 1.5rem;
+    padding: 10px 28px;
+    background: var(--text);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 700;
+  }
+  .retry-btn:hover { opacity: .8; }
+
+  @media (max-width: 480px) {
+    .word-grid { grid-template-columns: repeat(2, 1fr); }
+    .opts { grid-template-columns: 1fr; }
+    .tab-btn { padding: 8px 10px; font-size: 12px; }
+    .pane { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>NEW HORIZON 英語学習</h1>
+    <span>1年 p.113–125 ／ 2年 p.6–18</span>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('vocab',this)">単語</button>
+  <button class="tab-btn" onclick="switchTab('grammar',this)">文法</button>
+  <button class="tab-btn" onclick="switchTab('svoo',this)">文構造</button>
+  <button class="tab-btn" onclick="switchTab('wh',this)">疑問詞</button>
+  <button class="tab-btn" onclick="switchTab('writing',this)">書くルール</button>
+  <button class="tab-btn" onclick="switchTab('quiz',this)">クイズ</button>
+</nav>
+
+<!-- 単語 -->
+<div id="pane-vocab" class="pane active">
+  <p class="section-title">単語一覧</p>
+  <p class="sub-label">📗 1年 Unit11 / Let's Read 2</p>
+  <div class="word-grid" id="wg1"></div>
+  <p class="sub-label">📘 2年 Unit0 / Unit1</p>
+  <div class="word-grid" id="wg2"></div>
+</div>
+
+<!-- 文法 -->
+<div id="pane-grammar" class="pane">
+  <p class="section-title">文法まとめ</p>
+
+  <div class="grammar-box">
+    <div class="grammar-title">📗 be動詞の過去形（1年 Unit 11）</div>
+    <div class="formula">am / is → was　　are → were</div>
+    <div class="ex"><div class="ex-en">I <strong>was</strong> nervous on the first day of school.</div><div class="ex-jp">最初の登校日、私は緊張していました。</div></div>
+    <div class="ex"><div class="ex-en">There <strong>were</strong> many pictures in the album.</div><div class="ex-jp">アルバムにはたくさんの写真がありました。</div></div>
+    <div class="ex"><div class="ex-en"><strong>Was</strong> she happy? — Yes, she <strong>was</strong>. / No, she <strong>wasn't</strong>.</div><div class="ex-jp">彼女は幸せでしたか？ — はい。／いいえ。</div></div>
+    <div class="ex"><div class="ex-en">There <strong>was</strong> a lot of snow in the schoolyard.</div><div class="ex-jp">校庭にはたくさんの雪がありました。</div></div>
+  </div>
+
+  <div class="grammar-box">
+    <div class="grammar-title">📗 過去進行形（1年 Unit 11）</div>
+    <div class="formula">was / were + 動詞ing　→「〜していた」</div>
+    <div class="ex"><div class="ex-en">I <strong>was playing</strong> soccer outside.</div><div class="ex-jp">私は外でサッカーをしていました。</div></div>
+    <div class="ex"><div class="ex-en"><strong>Were</strong> you <strong>looking</strong> for me?</div><div class="ex-jp">私を探していましたか？</div></div>
+    <div class="ex"><div class="ex-en">Miho <strong>was making</strong> a snowman.</div><div class="ex-jp">ミホは雪だるまを作っていました。</div></div>
+    <div class="ex"><div class="ex-en">She <strong>was not studying</strong> at that time.</div><div class="ex-jp">そのとき彼女は勉強していませんでした。</div></div>
+    <div class="tip">💡 否定：was not = wasn't　／　were not = weren't</div>
+  </div>
+
+  <div class="grammar-box">
+    <div class="grammar-title">📘 be going to（2年 Unit 1）</div>
+    <div class="formula">主語 + be動詞 + going to + 動詞の原形 → 「〜する予定です」</div>
+    <div class="ex"><div class="ex-en">I<strong>'m going to</strong> visit Singapore.</div><div class="ex-jp">私はシンガポールを訪れる予定です。</div></div>
+    <div class="ex"><div class="ex-en">They<strong>'re going to</strong> show me around.</div><div class="ex-jp">彼らが私を案内してくれる予定です。</div></div>
+    <div class="ex"><div class="ex-en"><strong>Are</strong> you <strong>going to</strong> travel abroad?</div><div class="ex-jp">あなたは海外旅行をする予定ですか？</div></div>
+    <div class="ex"><div class="ex-en">She<strong>'s not going to</strong> stay long.</div><div class="ex-jp">彼女は長くは滞在しない予定です。</div></div>
+  </div>
+
+  <div class="grammar-box">
+    <div class="grammar-title">📘 will（2年 Unit 1）</div>
+    <div class="formula">主語 + will + 動詞の原形 → 「〜します／でしょう」</div>
+    <div class="ex"><div class="ex-en">You<strong>'ll</strong> see the Merlion.</div><div class="ex-jp">あなたはマーライオンを見るでしょう。</div></div>
+    <div class="ex"><div class="ex-en">I<strong>'ll</strong> make a reservation.</div><div class="ex-jp">私が予約します。（その場で決めた）</div></div>
+    <div class="ex"><div class="ex-en"><strong>Will</strong> you help me?</div><div class="ex-jp">手伝ってもらえますか？</div></div>
+    <div class="tip">
+      💡 <strong>be going to と will の違い</strong><br>
+      be going to → 前から決めていた予定・計画<br>
+      will → その場で決めた意向・予測・意欲
+    </div>
+  </div>
+</div>
+
+<!-- 文構造 -->
+<div id="pane-svoo" class="pane">
+  <p class="section-title">文構造（5文型）</p>
+  <div class="legend">
+    <span class="leg s">S = 主語</span>
+    <span class="leg v">V = 動詞</span>
+    <span class="leg o">O = 目的語</span>
+    <span class="leg c2">C = 補語</span>
+    <span class="leg oi">O1 = 人</span>
+  </div>
+
+  <div class="grammar-box">
+    <div class="grammar-title">第1文型 SV — 動詞だけで完結</div>
+    <div class="formula">S + V</div>
+    <div class="sent-box"><span class="s">Meg</span> <span class="v">smiled</span>.</div>
+    <div class="ex-jp">メグは微笑んだ。</div>
+    <div class="sent-box" style="margin-top:8px"><span class="s">I</span> <span class="v">arrived</span> at the hotel.</div>
+    <div class="ex-jp">私はホテルに到着した。（at the hotel は修飾語）</div>
+  </div>
+
+  <div class="grammar-box">
+    <div class="grammar-title">第2文型 SVC — S = C の関係</div>
+    <div class="formula">S + V + C　（S ＝ C）</div>
+    <div class="sent-box"><span class="s">I</span> <span class="v">was</span> <span class="c2">nervous</span>.</div>
+    <div class="ex-jp">私は緊張していた。（I = nervous）</div>
+    <div class="sent-box" style="margin-top:8px"><span class="s">The mountains</span> <span class="v">look</span> <span class="c2">beautiful</span>.</div>
+    <div class="ex-jp">山々は美しく見える。（mountains = beautiful）</div>
+  </div>
+
+  <div class="grammar-box">
+    <div class="grammar-title">第3文型 SVO — 動詞が目的語をとる</div>
+    <div class="formula">S + V + O</div>
+    <div class="sent-box"><span class="s">I</span> <span class="v">visited</span> <span class="o">Singapore</span>.</div>
+    <div class="ex-jp">私はシンガポールを訪れた。</div>
+    <div class="sent-box" style="margin-top:8px"><span class="s">She</span> <span class="v">found</span> <span class="o">four different languages</span>.</div>
+    <div class="ex-jp">彼女は４つの異なる言語を見つけた。</div>
+  </div>
+
+  <div class="grammar-box">
+    <div class="grammar-title">第4文型 SVOO — 人に物を〜する ⭐️</div>
+    <div class="formula">S + V + O₁(人) + O₂(物)</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:8px">よく使う動詞：show / give / buy / teach / send</div>
+    <div class="sent-box"><span class="s">She</span> <span class="v">showed</span> <span class="oi">me</span> <span class="o">the album</span>.</div>
+    <div class="ex-jp">彼女は私にアルバムを見せた。</div>
+    <div class="sent-box" style="margin-top:8px"><span class="s">I</span> <span class="v">gave</span> <span class="oi">you</span> <span class="o">these cookies</span>.</div>
+    <div class="ex-jp">私はあなたにこれらのクッキーをあげた。</div>
+    <div class="sent-box" style="margin-top:8px"><span class="s">They</span> <span class="v">taught</span> <span class="oi">us</span> <span class="o">English</span>.</div>
+    <div class="ex-jp">彼らは私たちに英語を教えた。</div>
+    <div class="tip">
+      💡 to / for に書き換えできる<br>
+      She showed the album <strong>to</strong> me.（show/give/teach → to）<br>
+      She bought a gift <strong>for</strong> me.（buy/make → for）
+    </div>
+  </div>
+
+  <div class="grammar-box">
+    <div class="grammar-title">第5文型 SVOC — O = C の関係 ⭐️</div>
+    <div class="formula">S + V + O + C　（O ＝ C）</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:8px">よく使う動詞：call / name / make</div>
+    <div class="sent-box"><span class="s">People</span> <span class="v">call</span> <span class="o">it</span> <span class="c2">the Singapore Flyer</span>.</div>
+    <div class="ex-jp">人々はそれをシンガポール・フライヤーと呼ぶ。（it = the Singapore Flyer）</div>
+    <div class="sent-box" style="margin-top:8px"><span class="s">We</span> <span class="v">named</span> <span class="o">him</span> <span class="c2">Haru</span>.</div>
+    <div class="ex-jp">私たちは彼をハルと名付けた。（him = Haru）</div>
+    <div class="tip">💡 SVOO と SVOC の違い：O = C なら SVOC、O₁ ≠ O₂ なら SVOO</div>
+  </div>
+
+  <!-- O と C の違い 詳細 -->
+  <div style="margin-top:2rem">
+    <p class="section-title" style="font-size:17px">🔑 目的語（O）と補語（C）の違いを徹底理解</p>
+
+    <div class="grammar-box" style="border:2px solid var(--amber);background:var(--amber-light)">
+      <div class="grammar-title" style="color:var(--amber);font-size:15px">① 一番大事な見分け方：イコールが成り立つか？</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px">
+        <div style="background:var(--surface);border-radius:var(--radius);padding:12px;border:1px solid var(--border)">
+          <div style="font-size:12px;font-weight:700;color:var(--red);margin-bottom:6px;letter-spacing:.05em">補語（C）→ S＝C または O＝C</div>
+          <div class="sent-box" style="font-size:14px">I <span class="v">am</span> <span class="c2">a student</span>.</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:4px">I ＝ a student ✅ イコール成立！</div>
+        </div>
+        <div style="background:var(--surface);border-radius:var(--radius);padding:12px;border:1px solid var(--border)">
+          <div style="font-size:12px;font-weight:700;color:var(--amber);margin-bottom:6px;letter-spacing:.05em">目的語（O）→ イコールにならない</div>
+          <div class="sent-box" style="font-size:14px">I <span class="v">visited</span> <span class="o">Singapore</span>.</div>
+          <div style="font-size:13px;color:var(--text2);margin-top:4px">I ＝ Singapore ❌ イコール不成立</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grammar-box">
+      <div class="grammar-title">② 「〜を／に」か「〜だ／になる」かで判断</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">
+        <div style="background:var(--surface2);border-radius:var(--radius);padding:12px">
+          <div style="font-size:13px;font-weight:700;color:var(--amber);margin-bottom:8px">目的語（O）= 「〜を」「〜に」</div>
+          <div class="ex"><div class="ex-en">I <span class="v">visited</span> <span class="o">Singapore</span>.</div><div class="ex-jp">シンガポール<strong>を</strong>訪れた → O</div></div>
+          <div class="ex"><div class="ex-en">She <span class="v">showed</span> <span class="oi">me</span> <span class="o">the album</span>.</div><div class="ex-jp">私<strong>に</strong>アルバム<strong>を</strong>見せた → O+O</div></div>
+          <div class="ex"><div class="ex-en">I <span class="v">bought</span> <span class="o">a gift</span>.</div><div class="ex-jp">プレゼント<strong>を</strong>買った → O</div></div>
+        </div>
+        <div style="background:var(--surface2);border-radius:var(--radius);padding:12px">
+          <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:8px">補語（C）= 「〜だ」「〜になる」「〜に見える」</div>
+          <div class="ex"><div class="ex-en">I <span class="v">was</span> <span class="c2">nervous</span>.</div><div class="ex-jp">緊張していた（I = nervous）→ C</div></div>
+          <div class="ex"><div class="ex-en">The mountains <span class="v">look</span> <span class="c2">beautiful</span>.</div><div class="ex-jp">美しく見える（mountains = beautiful）→ C</div></div>
+          <div class="ex"><div class="ex-en">People <span class="v">call</span> <span class="o">it</span> <span class="c2">Flyer</span>.</div><div class="ex-jp">it = Flyer → O+C</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grammar-box">
+      <div class="grammar-title">③ SVOOとSVOCを並べて比べる</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:12px">２つ目の要素がOかCかを見分けるのがポイント！</div>
+
+      <div style="background:var(--surface2);border-radius:var(--radius);padding:14px;margin-bottom:10px">
+        <div style="font-size:13px;font-weight:700;color:var(--pink);margin-bottom:8px">SVOO — ふたつとも「もの・こと」</div>
+        <div class="sent-box"><span class="s">She</span> <span class="v">showed</span> <span class="oi">me</span> <span class="o">the album</span>.</div>
+        <div style="font-size:13px;color:var(--text2);margin:4px 0 8px">me（人）≠ the album（物）→ イコールにならない → <strong>SVOO</strong></div>
+        <div class="sent-box"><span class="s">I</span> <span class="v">gave</span> <span class="oi">you</span> <span class="o">these cookies</span>.</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:4px">you（人）≠ cookies（物）→ <strong>SVOO</strong></div>
+      </div>
+
+      <div style="background:var(--surface2);border-radius:var(--radius);padding:14px">
+        <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:8px">SVOC — O と C がイコール</div>
+        <div class="sent-box"><span class="s">People</span> <span class="v">call</span> <span class="o">it</span> <span class="c2">the Singapore Flyer</span>.</div>
+        <div style="font-size:13px;color:var(--text2);margin:4px 0 8px">it ＝ the Singapore Flyer → イコール成立 → <strong>SVOC</strong></div>
+        <div class="sent-box"><span class="s">We</span> <span class="v">named</span> <span class="o">him</span> <span class="c2">Haru</span>.</div>
+        <div style="font-size:13px;color:var(--text2);margin-top:4px">him ＝ Haru → イコール成立 → <strong>SVOC</strong></div>
+      </div>
+    </div>
+
+    <div class="grammar-box">
+      <div class="grammar-title">④ 補語になれるもの・目的語になれるもの</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">
+        <div style="background:var(--red-light);border-radius:var(--radius);padding:12px">
+          <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:8px">補語（C）になれるもの</div>
+          <div style="font-size:13px;color:var(--text);line-height:2">
+            ✅ 形容詞（nervous, beautiful）<br>
+            ✅ 名詞（a student, Haru）<br>
+            ✅ 名詞句（the Singapore Flyer）
+          </div>
+          <div class="ex" style="margin-top:8px"><div class="ex-en">I was <span class="c2">nervous</span>. ← 形容詞</div></div>
+          <div class="ex"><div class="ex-en">I am <span class="c2">a student</span>. ← 名詞</div></div>
+        </div>
+        <div style="background:var(--amber-light);border-radius:var(--radius);padding:12px">
+          <div style="font-size:13px;font-weight:700;color:var(--amber);margin-bottom:8px">目的語（O）になれるもの</div>
+          <div style="font-size:13px;color:var(--text);line-height:2">
+            ✅ 名詞・代名詞（Singapore, me）<br>
+            ✅ 名詞句（the album）<br>
+            ❌ 形容詞はなれない
+          </div>
+          <div class="ex" style="margin-top:8px"><div class="ex-en">I visited <span class="o">Singapore</span>. ← 名詞</div></div>
+          <div class="ex"><div class="ex-en">She showed <span class="oi">me</span> <span class="o">it</span>. ← 代名詞</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grammar-box">
+      <div class="grammar-title">⑤ 「look / become / feel」は補語をとる動詞</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:10px">これらの動詞の後ろは <strong>必ず補語（C）</strong>。目的語ではない！</div>
+      <div class="ex"><div class="ex-en">The mountains <span class="v">look</span> <span class="c2">beautiful</span>.</div><div class="ex-jp">山々は美しく<strong>見える</strong>。（mountains = beautiful）</div></div>
+      <div class="ex"><div class="ex-en">She <span class="v">became</span> <span class="c2">a teacher</span>.</div><div class="ex-jp">彼女は先生に<strong>なった</strong>。（she = a teacher）</div></div>
+      <div class="ex"><div class="ex-en">I <span class="v">feel</span> <span class="c2">tired</span>.</div><div class="ex-jp">私は疲れた<strong>感じがする</strong>。（I = tired）</div></div>
+      <div class="tip">💡 「look beautiful」は「美しさを見る」ではなく「美しく見える」。beautifulは形容詞なので目的語になれない → 補語！</div>
+    </div>
+
+    <div class="grammar-box" style="border:2px solid var(--green)">
+      <div class="grammar-title" style="color:var(--green)">✅ まとめ：判断フローチャート</div>
+      <div style="font-size:14px;line-height:2.2;margin-top:8px">
+        <strong>動詞の後ろの語を見て…</strong><br>
+        ① S＝その語 が成り立つ？<br>
+        　→ YES → <span style="color:var(--red);font-weight:700">補語（C）</span><br>
+        　→ NO → <span style="color:var(--amber);font-weight:700">目的語（O）</span><br><br>
+        ② O の後ろにもう一語あって、O＝その語？<br>
+        　→ YES → <span style="color:var(--red);font-weight:700">SVOC</span>（2つ目はC）<br>
+        　→ NO → <span style="color:var(--pink);font-weight:700">SVOO</span>（2つとも O）
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 疑問詞 -->
+<div id="pane-wh" class="pane">
+  <p class="section-title">疑問詞まとめ</p>
+  <div id="wh-list"></div>
+</div>
+
+<!-- 書くルール -->
+<div id="pane-writing" class="pane">
+  <p class="section-title">英語を書くときのルール</p>
+
+  <div class="rule-card">
+    <div class="rule-num">1</div>
+    <div>
+      <div class="rule-title">文の先頭は大文字</div>
+      <div class="rule-desc">文が始まるとき、最初の文字は必ず大文字にします。</div>
+      <div class="code-ex">
+        <span class="wrong">she was happy.</span><br>
+        <span class="right">She was happy.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-num">2</div>
+    <div>
+      <div class="rule-title">固有名詞は大文字で始める</div>
+      <div class="rule-desc">人名・国名・地名・曜日・月の名前は文中でも大文字で始めます。</div>
+      <div class="code-ex">
+        <span class="wrong">i went to singapore with meg.</span><br>
+        <span class="right">I went to Singapore with Meg.</span>
+      </div>
+      <div class="rule-desc" style="margin-top:6px">例：Meg / Singapore / Japan / Monday / January</div>
+    </div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-num">3</div>
+    <div>
+      <div class="rule-title">アポストロフィ（'）を正しく使う</div>
+      <div class="rule-desc">短縮形のとき、省略した文字の位置に置きます。</div>
+      <div class="code-ex">
+        <span class="right">I am → I'm　　I will → I'll</span><br>
+        <span class="right">he is → he's　　do not → don't</span><br>
+        <span class="right">was not → wasn't　　were not → weren't</span><br>
+        <span class="right">I am going to → I'm going to</span>
+      </div>
+      <div class="rule-desc" style="margin-top:6px">よくある間違い：<span class="wrong" style="text-decoration:line-through">Im going</span> → <span class="right">I'm going</span></div>
+    </div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-num">4</div>
+    <div>
+      <div class="rule-title">文末にピリオド（.）または？（?）</div>
+      <div class="rule-desc">文が終わったら必ずピリオドかクエスチョンマークをつけます。</div>
+      <div class="code-ex">
+        <span class="wrong">I was playing soccer</span><br>
+        <span class="right">I was playing soccer.</span><br><br>
+        <span class="wrong">What were you doing</span><br>
+        <span class="right">What were you doing?</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="rule-card">
+    <div class="rule-num">5</div>
+    <div>
+      <div class="rule-title">「I（私は）」は常に大文字</div>
+      <div class="rule-desc">主語の I は、文中のどこにあっても必ず大文字です。</div>
+      <div class="code-ex">
+        <span class="wrong">Yesterday i visited the museum.</span><br>
+        <span class="right">Yesterday I visited the museum.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- クイズ -->
+<div id="pane-quiz" class="pane">
+  <p class="section-title">確認クイズ</p>
+  <div class="quiz-wrap">
+    <div id="quiz-main">
+      <div class="q-meta">問題 <span id="q-num">1</span> / <span id="q-total">16</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="q-bar" style="width:0%"></div></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div class="result-msg" id="result-msg"></div>
+      <button class="next-btn" id="next-btn" onclick="nextQ()">次の問題 →</button>
+    </div>
+    <div class="quiz-done" id="quiz-done" style="display:none">
+      <div class="score-big" id="final-score">0</div>
+      <div class="score-denom" id="final-denom">/ 10 問正解</div>
+      <div style="font-size:14px;color:var(--text2);margin-top:8px" id="final-msg"></div>
+      <button class="retry-btn" onclick="resetQuiz()">もう一度挑戦</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const words1=[
+  {en:"memory",kana:"メモリィ",type:"名詞",jp:"思い出・記憶"},
+  {en:"nervous",kana:"ナーヴァス",type:"形容詞",jp:"緊張した"},
+  {en:"heart",kana:"ハート",type:"名詞",jp:"心・心臓"},
+  {en:"beat",kana:"ビート",type:"動詞",jp:"鼓動する・打つ"},
+  {en:"album",kana:"アルバム",type:"名詞",jp:"アルバム"},
+  {en:"outside",kana:"アウトサイド",type:"副詞",jp:"外で"},
+  {en:"tired",kana:"タイアード",type:"形容詞",jp:"疲れた"},
+  {en:"snowy",kana:"スノウィ",type:"形容詞",jp:"雪の降る"},
+  {en:"schoolyard",kana:"スクールヤード",type:"名詞",jp:"校庭"},
+  {en:"snowman",kana:"スノウマン",type:"名詞",jp:"雪だるま"},
+  {en:"remember",kana:"リメンバー",type:"動詞",jp:"覚えている"},
+  {en:"smile",kana:"スマイル",type:"動詞/名詞",jp:"微笑む・笑顔"},
+  {en:"realize",kana:"リアライズ",type:"動詞",jp:"気づく・悟る"},
+  {en:"suddenly",kana:"サドゥンリィ",type:"副詞",jp:"突然"},
+  {en:"neighbor",kana:"ネイバー",type:"名詞",jp:"隣人"},
+  {en:"dream",kana:"ドリーム",type:"名詞/動詞",jp:"夢・夢見る"},
+  {en:"each",kana:"イーチ",type:"形容詞",jp:"それぞれの"},
+  {en:"together",kana:"トゥゲザー",type:"副詞",jp:"一緒に"},
+];
+const words2=[
+  {en:"experience",kana:"エクスピリアンス",type:"名詞/動詞",jp:"経験（する）"},
+  {en:"trip",kana:"トリップ",type:"名詞",jp:"旅行"},
+  {en:"overseas",kana:"オーヴァーシーズ",type:"形容詞",jp:"海外の"},
+  {en:"abroad",kana:"アブロード",type:"副詞",jp:"海外に"},
+  {en:"holiday",kana:"ホリデイ",type:"名詞",jp:"休日"},
+  {en:"reservation",kana:"レザヴェイション",type:"名詞",jp:"予約"},
+  {en:"language",kana:"ラングウィジ",type:"名詞",jp:"言語"},
+  {en:"different",kana:"ディファレント",type:"形容詞",jp:"異なった"},
+  {en:"currency",kana:"カーレンシィ",type:"名詞",jp:"通貨"},
+  {en:"fossil",kana:"フォスル",type:"名詞",jp:"化石"},
+  {en:"arrive",kana:"アライヴ",type:"動詞",jp:"到着する"},
+  {en:"golden",kana:"ゴールデン",type:"形容詞",jp:"黄金の"},
+  {en:"same",kana:"セイム",type:"形容詞",jp:"同じ"},
+  {en:"ago",kana:"アゴウ",type:"副詞",jp:"〜前に"},
+  {en:"Singapore",kana:"シンガポー",type:"固有名詞",jp:"シンガポール"},
+  {en:"visit",kana:"ヴィジット",type:"動詞",jp:"訪れる"},
+];
+
+function buildGrid(id,arr){
+  const g=document.getElementById(id);
+  arr.forEach(w=>{
+    g.innerHTML+=`<div class="word-card"><div class="word-en">${w.en}</div><div class="word-kana">${w.kana}</div><span class="word-type">${w.type}</span><div class="word-jp">${w.jp}</div></div>`;
+  });
+}
+buildGrid('wg1',words1);
+buildGrid('wg2',words2);
+
+const whData=[
+  {word:"What",kana:"ホワット",meaning:"何を・何が",
+   ex:[{en:"What were you doing?",jp:"何をしていましたか？"},
+       {en:"What is your name?",jp:"あなたの名前は何ですか？"},
+       {en:"What are you going to do?",jp:"何をする予定ですか？"}]},
+  {word:"Who",kana:"フー",meaning:"誰が・誰を",
+   ex:[{en:"Who was making a snowman?",jp:"誰が雪だるまを作っていましたか？"},
+       {en:"Who are you going to visit?",jp:"誰を訪ねる予定ですか？"}]},
+  {word:"Where",kana:"ウェア",meaning:"どこで・どこに",
+   ex:[{en:"Where were you at noon?",jp:"昼にあなたはどこにいましたか？"},
+       {en:"Where are you going to stay?",jp:"どこに泊まる予定ですか？"}]},
+  {word:"When",kana:"ウェン",meaning:"いつ",
+   ex:[{en:"When did you arrive?",jp:"あなたはいつ到着しましたか？"},
+       {en:"When are you going to leave?",jp:"いつ出発する予定ですか？"}]},
+  {word:"Why",kana:"ワイ",meaning:"なぜ",
+   ex:[{en:"Why were you nervous?",jp:"なぜ緊張していましたか？"},
+       {en:"Why will you visit Singapore?",jp:"なぜシンガポールを訪れるのですか？"}]},
+  {word:"How",kana:"ハウ",meaning:"どのように・どんな状態",
+   ex:[{en:"How was your trip?",jp:"旅行はどうでしたか？"},
+       {en:"How are you going to get there?",jp:"そこへどうやって行く予定ですか？"}]},
+  {word:"Which",kana:"ウィッチ",meaning:"どちら・どれ",
+   ex:[{en:"Which language do they speak?",jp:"彼らはどの言語を話しますか？"}]},
+  {word:"Whose",kana:"フーズ",meaning:"誰の",
+   ex:[{en:"Whose album is this?",jp:"これは誰のアルバムですか？"}]},
+];
+
+(function buildWH(){
+  const c=document.getElementById('wh-list');
+  whData.forEach(w=>{
+    let exHtml=w.ex.map(e=>`<div class="ex"><div class="ex-en">${e.en}</div><div class="ex-jp">${e.jp}</div></div>`).join('');
+    c.innerHTML+=`<div class="wh-card"><div class="wh-word">${w.word}</div><div class="wh-kana">${w.kana}</div><div class="wh-meaning">→ ${w.meaning}</div>${exHtml}</div>`;
+  });
+})();
+
+const quizData=[
+  {q:"「私は外でサッカーをしていました。」を英語にしましょう。",opts:["I played soccer outside.","I was playing soccer outside.","I am playing soccer outside.","I play soccer outside."],ans:1,ex:"過去進行形：was/were + 動詞ing"},
+  {q:"「彼女は緊張していましたか？」を英語にしましょう。",opts:["Did she nervous?","Was she nervous?","Were she nervous?","Is she nervous?"],ans:1,ex:"be動詞の過去形の疑問文：Was she ...?"},
+  {q:"「私はシンガポールを訪れる予定です。」を英語にしましょう。",opts:["I will visit Singapore.","I am visit Singapore.","I'm going to visit Singapore.","I going to visit Singapore."],ans:2,ex:"be going to + 動詞原形：I'm going to visit ..."},
+  {q:"「私はあなたにアルバムを見せた。」→ 文型は？",opts:["SVO","SVOC","SVOO","SVC"],ans:2,ex:"show + 人(O1) + 物(O2) → SVOO"},
+  {q:"People call it the Singapore Flyer. → 文型は？",opts:["SVO","SVOC","SVOO","SV"],ans:1,ex:"call + O(it) + C(the Singapore Flyer)、O=C の関係 → SVOC"},
+  {q:"次のうち正しい英文はどれ？",opts:["she is going to visit japan.","She is going to visit japan.","she is going to visit Japan.","She is going to visit Japan."],ans:3,ex:"先頭大文字 + 固有名詞(Japan)は大文字"},
+  {q:"「何をしていましたか？」の疑問詞は？",opts:["Who","Where","What","When"],ans:2,ex:"What were you doing?"},
+  {q:"「I am」の正しい短縮形は？",opts:["Im","I'm","I`m","Im'"],ans:1,ex:"I'm（省略した場所にアポストロフィ）"},
+  {q:"「彼らは私たちに英語を教えた。」の文型は？",opts:["SVO","SVC","SVOO","SVOC"],ans:2,ex:"teach + 人(us) + 物(English) → SVOO"},
+  {q:"「あなたはどこに泊まる予定ですか？」の疑問詞は？",opts:["When","Where","Who","How"],ans:1,ex:"Where are you going to stay?"},
+  {q:"「I was nervous.」のnervousは何？",opts:["目的語（O）","補語（C）","主語（S）","動詞（V）"],ans:1,ex:"I = nervous が成り立つ → 補語（C）。SVC文型。"},
+  {q:"目的語（O）と補語（C）の一番の見分け方は？",opts:["動詞の種類で判断","前置詞があるかで判断","S＝その語 または O＝その語 が成り立つかで判断","語の長さで判断"],ans:2,ex:"イコールが成り立てばC（補語）、成り立たなければO（目的語）"},
+  {q:"「The mountains look beautiful.」のbeautifulは何？",opts:["目的語（O）","動詞（V）","補語（C）","主語（S）"],ans:2,ex:"mountains = beautiful が成り立つ → 補語（C）。lookは補語をとる動詞。"},
+  {q:"「She showed me the album.」のme とthe albumは何文型？",opts:["SVC","SVOC","SVO","SVOO"],ans:3,ex:"me ≠ the album → イコール不成立 → 両方とも目的語（O）= SVOO"},
+  {q:"次のうち SVOC はどれ？",opts:["She showed me the album.","We named him Haru.","They taught us English.","I gave you these cookies."],ans:1,ex:"him = Haru が成り立つ → SVOC。他の3つはSVOO。"},
+];
+
+let qi=0,score=0,done=false;
+function initQuiz(){
+  qi=0;score=0;done=false;
+  document.getElementById('quiz-done').style.display='none';
+  document.getElementById('quiz-main').style.display='block';
+  document.getElementById('q-total').textContent=quizData.length;
+  showQ();
+}
+function showQ(){
+  const q=quizData[qi];
+  document.getElementById('q-num').textContent=qi+1;
+  document.getElementById('q-bar').style.width=(qi/quizData.length*100)+'%';
+  document.getElementById('q-text').textContent=q.q;
+  const oc=document.getElementById('q-opts');
+  oc.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='opt';b.textContent=o;
+    b.onclick=()=>answer(i);
+    oc.appendChild(b);
+  });
+  const rm=document.getElementById('result-msg');
+  rm.className='result-msg';rm.textContent='';
+  document.getElementById('next-btn').className='next-btn';
+}
+function answer(i){
+  if(done)return;done=true;
+  const q=quizData[qi];
+  const btns=document.getElementById('q-opts').querySelectorAll('.opt');
+  btns.forEach(b=>b.disabled=true);
+  const rm=document.getElementById('result-msg');
+  if(i===q.ans){
+    btns[i].classList.add('correct');
+    rm.className='result-msg ok';rm.textContent='✓ 正解！ '+q.ex;score++;
+  }else{
+    btns[i].classList.add('wrong');btns[q.ans].classList.add('correct');
+    rm.className='result-msg ng';rm.textContent='✗ 不正解。正解：「'+q.opts[q.ans]+'」 '+q.ex;
+  }
+  document.getElementById('next-btn').className='next-btn show';
+}
+function nextQ(){
+  qi++;done=false;
+  if(qi>=quizData.length){
+    document.getElementById('quiz-bar') && null;
+    document.getElementById('q-bar').style.width='100%';
+    document.getElementById('quiz-main').style.display='none';
+    document.getElementById('quiz-done').style.display='block';
+    document.getElementById('final-score').textContent=score;
+    document.getElementById('final-denom').textContent='/ '+quizData.length+' 問正解';
+    const pct=score/quizData.length;
+    document.getElementById('final-msg').textContent=pct>=0.9?'素晴らしい！完璧です🎉':pct>=0.7?'よくできました！もう少しで満点！':pct>=0.5?'半分以上正解！復習してもう一度挑戦しよう。':'もう一度文法・単語を確認してみよう！';
+  }else{showQ();}
+}
+function resetQuiz(){initQuiz();}
+
+function switchTab(name,el){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('pane-'+name).classList.add('active');
+  el.classList.add('active');
+}
+
+initQuiz();
+</script>
+</body>
+</html>
